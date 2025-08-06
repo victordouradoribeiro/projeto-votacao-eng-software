@@ -84,43 +84,7 @@
 @endpush
 
 @section('navbar')
-<nav class="navbar navbar-expand-lg">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-            <i class="fas fa-vote-yea me-2"></i>Vota Comunidade
-        </a>
-        
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        
-        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('admin.dashboard') }}">Início</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Síndicos</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Moradores</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Condomínios</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Resultados</a>
-                </li>
-                <li class="nav-item">
-                    <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                        @csrf
-                        <button class="btn btn-sair" type="submit">Sair</button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<x-admin_navbar current-page="dashboard" />
 @endsection
 
 @section('content')
@@ -149,9 +113,15 @@
 <h3 class="section-title">Dashboard do Administrador</h3>
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 mb-5">
     <div class="col">
-        <a href="{{ route('admin.usuarios') }}" class="admin-button">
+        <a href="{{ route('admin.sindicos.index') }}" class="admin-button">
+            <i class="fas fa-user-tie"></i>
+            <span>Gerenciar Síndicos</span>
+        </a>
+    </div>
+    <div class="col">
+        <a href="{{ route('admin.moradores.index') }}" class="admin-button">
             <i class="fas fa-users"></i>
-            <span>Gerenciar Usuários</span>
+            <span>Gerenciar Moradores</span>
         </a>
     </div>
     <div class="col">
@@ -161,13 +131,7 @@
         </a>
     </div>
     <div class="col">
-        <a href="#" class="admin-button">
-            <i class="fas fa-user-tie"></i>
-            <span>Gerenciar Síndicos</span>
-        </a>
-    </div>
-    <div class="col">
-        <a href="#" class="admin-button">
+        <a href="{{ route('admin.resultados.index') }}˜`" class="admin-button">
             <i class="fas fa-chart-bar"></i>
             <span>Visualizar Resultados</span>
         </a>
